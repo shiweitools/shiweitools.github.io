@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ShiweiTools">
+  <rect width="1200" height="630" fill="#0f5c6b"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#f6f8fa"/>
+  <text x="96" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700" fill="#14202b">ShiweiTools</text>
+  <text x="96" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="36" fill="#0f5c6b">Free Developer &amp; Creator Web Tools</text>
+  <text x="96" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#52606d">Token costs · Tax tracker · LLM API directory</text>
+</svg>
