@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free &amp; Low-Cost Commercial LLM API Directory | ShiweiTools</title>
+  <meta name="description" content="Independent directory of 36 free-tier and low-cost commercial LLM API and inference providers, with search, filters, and official pricing links. Verified 2026-12-27.">
+  <link rel="canonical" href="https://shiweitools.github.io/llm-api-directory/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShiweiTools">
+  <meta property="og:title" content="Free &amp; Low-Cost Commercial LLM API Directory">
+  <meta property="og:description" content="Search free-tier and low-cost LLM API providers. Facts checked against public pages on 2026-12-27.">
+  <meta property="og:url" content="https://shiweitools.github.io/llm-api-directory/">
+  <meta property="og:image" content="https://shiweitools.github.io/assets/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free &amp; Low-Cost Commercial LLM API Directory">
+  <meta name="twitter:description" content="Independent directory of free-tier and low-cost LLM APIs.">
+  <meta name="twitter:image" content="https://shiweitools.github.io/assets/og.svg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free & Low-Cost Commercial LLM API Directory",
+    "url": "https://shiweitools.github.io/llm-api-directory/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Searchable directory of free-tier and low-cost commercial LLM API providers, verified against public pages on 2026-12-27."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="/">Shiwei<span>Tools</span></a>
+      <nav class="nav" aria-label="Tools">
+        <a href="/">All tools</a>
+        <a href="/token-cost/">Token cost</a>
+        <a href="/tax-tracker/">Tax tracker</a>
+        <a href="/llm-api-directory/" aria-current="page">LLM directory</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="kicker">Independent directory · Verified 2026-12-27</div>
+      <h1>Free &amp; Low-Cost Commercial LLM API Directory</h1>
+      <p class="lead">36 curated commercial LLM API and inference providers for developers and startups. Facts checked against public pages on 2026-12-27. Pricing reference, verify on official provider page.</p>
+      <div class="row-actions">
+        <a class="btn" href="https://github.com/shiweitools/shiweitools.github.io/issues/new?title=Submit%20an%20LLM%20API%20provider">Submit a provider</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="controls three">
+        <label>Search providers, model families, or features
+          <input id="q" type="search" placeholder="Try Groq, free tier, Qwen">
+        </label>
+        <label>Free quota
+          <select id="free">
+            <option value="all">All providers</option>
+            <option value="anyfree">Free tier or trial</option>
+            <option value="ongoing">Ongoing free tier</option>
+            <option value="trial">Trial / credits</option>
+            <option value="none">Paid only</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="free">Free tier first</option>
+            <option value="price">Lowest starting price</option>
+            <option value="context">Largest listed context</option>
+            <option value="commercial">Commercial-use notes</option>
+            <option value="az">A–Z</option>
+          </select>
+        </label>
+        <label>Context length
+          <select id="context">
+            <option value="all">All, including not listed</option>
+            <option value="listed">Has a listed context window</option>
+            <option value="million">Listed context reaches 1M</option>
+          </select>
+        </label>
+        <label>Commercial-use note
+          <select id="commercial">
+            <option value="all">All</option>
+            <option value="restricted">Snapshot states a restriction</option>
+            <option value="unstated">Not stated in snapshot</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips">
+        <label class="check"><input id="openai" type="checkbox"> OpenAI-compatible</label>
+        <label class="check"><input id="ultra" type="checkbox"> Ultra-low cost</label>
+        <label class="check"><input id="reasoning" type="checkbox"> Reasoning models</label>
+        <label class="check"><input id="vision" type="checkbox"> Vision / multimodal</label>
+        <label class="check"><input id="speed" type="checkbox"> High-speed inference</label>
+      </div>
+      <p class="note">Showing <strong id="count">36</strong> of <strong id="total">36</strong>. Context windows are shown only when a matching model appears in the December 2026 calculator snapshot. A missing commercial-use note is not a statement that commercial use is allowed.</p>
+    </section>
+
+    <section class="section grid cards" id="list" aria-live="polite"></section>
+
+    <section class="panel">
+      <h2>Submit a provider</h2>
+      <p class="note">Suggestions are reviewed manually and are not published automatically. Use a GitHub issue. Do not include secrets or API keys.</p>
+      <a class="btn secondary" href="https://github.com/shiweitools/shiweitools.github.io/issues/new?title=Submit%20an%20LLM%20API%20provider&amp;body=Provider%20name%3A%0AOfficial%20URL%3A%0APricing%20URL%3A%0AFree%20tier%20or%20trial%3A%0A">Open a GitHub issue</a>
+    </section>
+
+    <aside class="ad-slot" data-ad-slot="llm-api-directory" aria-hidden="true"></aside>
+    <section class="footer-box">
+      <h2>Open source, feedback, and support</h2>
+      <p class="note">This is an independent directory. It is not affiliated with, endorsed by, or sponsored by any listed provider. Names and marks belong to their owners. Feedback: <a href="https://github.com/shiweitools/shiweitools.github.io">github.com/shiweitools/shiweitools.github.io</a>. Sponsorship is not enabled yet.</p>
+      <p class="fine">Entries use public facts only. Prices and free tiers change. Confirm current terms on the provider’s official pricing page before you build or spend. Indicative ranges are not quotes. Pricing reference, verify on official provider page.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="inner">Verified: 2026-12-27 · ShiweiTools</div>
+  </footer>
+  <script src="/llm-api-directory/app.js"></script>
+</body>
+</html>
