@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI API Token &amp; Cost Calculator — Compare LLM Prices | ShiweiTools</title>
+  <meta name="description" content="Estimate single-request and monthly LLM API costs. Compare published Dec 2026 prices for OpenAI, Anthropic, Gemini, DeepSeek, Grok, Groq, Together, Fireworks, OpenRouter, and Mistral.">
+  <link rel="canonical" href="https://shiweitools.github.io/token-cost/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShiweiTools">
+  <meta property="og:title" content="AI API Token &amp; Cost Calculator">
+  <meta property="og:description" content="Estimate and compare monthly LLM API costs across major providers using published Dec 2026 prices.">
+  <meta property="og:url" content="https://shiweitools.github.io/token-cost/">
+  <meta property="og:image" content="https://shiweitools.github.io/assets/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI API Token &amp; Cost Calculator">
+  <meta name="twitter:description" content="Compare monthly and per-request LLM API costs in the browser.">
+  <meta name="twitter:image" content="https://shiweitools.github.io/assets/og.svg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI API Token & Cost Calculator",
+    "url": "https://shiweitools.github.io/token-cost/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Browser calculator for single-request and monthly LLM API token costs using published December 2026 prices."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="/">Shiwei<span>Tools</span></a>
+      <nav class="nav" aria-label="Tools">
+        <a href="/">All tools</a>
+        <a href="/token-cost/" aria-current="page">Token cost</a>
+        <a href="/tax-tracker/">Tax tracker</a>
+        <a href="/llm-api-directory/">LLM directory</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="kicker">Verified Dec 2026 · Pricing reference</div>
+      <h1>AI API Token &amp; Cost Calculator</h1>
+      <p class="lead">Estimate monthly LLM API spend, compare published prices, and see what you save by switching models or turning on prompt caching and batch APIs. All calculations run in your browser.</p>
+    </section>
+
+    <section class="panel">
+      <div class="presets" id="presets" aria-label="Workload presets"></div>
+      <div class="controls three">
+        <label>Average input tokens per request
+          <input id="inputTokens" type="number" min="0" max="1000000" value="800">
+        </label>
+        <label>Average output tokens per request
+          <input id="outputTokens" type="number" min="0" max="1000000" value="250">
+        </label>
+        <label>Requests per day
+          <input id="requestsPerDay" type="number" min="0" max="10000000" value="2000">
+          <span class="note" id="monthRequests">60,000 requests / 30-day month</span>
+        </label>
+        <label>Baseline model
+          <select id="baseline"></select>
+        </label>
+        <label>Prompt-caching hit rate: <span id="cacheLabel">40%</span>
+          <input id="cacheHit" type="range" min="0" max="90" value="40">
+        </label>
+        <label>Batch API
+          <button type="button" class="secondary" id="batchToggle" aria-pressed="false">Standard on-demand rates</button>
+        </label>
+      </div>
+      <p class="note" id="tokenTotals"></p>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat"><div class="lbl">Baseline monthly</div><div class="val" id="baselineMonthly">$838.08</div><div class="sub" id="baselineName">OpenAI · GPT-6.3 Astra</div></div>
+      <div class="stat"><div class="lbl">Baseline annual</div><div class="val" id="baselineAnnual">$10,057</div><div class="sub">Single request: <span id="baselineSingle">—</span></div></div>
+      <div class="stat"><div class="lbl">Lowest monthly option</div><div class="val" id="lowestMonthly">$2.42</div><div class="sub" id="lowestName">—</div></div>
+      <div class="stat"><div class="lbl">Monthly savings vs baseline</div><div class="val" id="savingsMonthly">—</div><div class="sub" id="savingsAnnual">—</div></div>
+    </section>
+
+    <section class="section">
+      <h2>Estimate tokens from text</h2>
+      <p class="note">Rough English estimate only: about 1 token per 4 characters. Real tokenizers differ by model. Use this to fill the input or output field, then adjust.</p>
+      <label>Sample text
+        <textarea id="sampleText" rows="4" placeholder="Paste a prompt or a sample reply"></textarea>
+      </label>
+      <p class="note" id="estOut"></p>
+      <div class="row-actions">
+        <button type="button" class="secondary" id="useEstInput">Use estimate as input tokens</button>
+        <button type="button" class="ghost" id="useEstOutput">Use estimate as output tokens</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Verified pricing comparison</h2>
+      <p class="note">Prices are USD per 1M tokens from official provider pages, snapshotted in December 2026. Cached and batch cells show N/A when that rate is not published. Pricing reference, verify on official provider page.</p>
+      <div class="controls">
+        <label>Filter by tier
+          <select id="tier">
+            <option>All</option>
+            <option>Flagship</option>
+            <option>Balanced</option>
+            <option>Budget/Mini</option>
+            <option>Reasoning</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="monthly">Total monthly cost</option>
+            <option value="input">Input price</option>
+            <option value="output">Output price</option>
+            <option value="context">Context window</option>
+          </select>
+        </label>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="copyBtn">Copy comparison results</button>
+        <span class="note" id="copyStatus" role="status"></span>
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Single request</th>
+              <th>Monthly</th>
+              <th>Annual</th>
+              <th>Vs baseline</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Cached</th>
+              <th>Batch</th>
+              <th>Context</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="fine">Estimates use a 30-day month, the token volumes you enter, and standard short-context rates unless a provider note says otherwise. Reasoning tokens, tool calls, cache storage, regional premiums, taxes, and OpenRouter credit-purchase fees are not included. If Batch API is on but a row has no published batch price, that row stays on standard rates.</p>
+    </section>
+
+    <aside class="ad-slot" data-ad-slot="token-cost" aria-hidden="true"></aside>
+    <section class="footer-box">
+      <h2>Open source, feedback, and support</h2>
+      <p class="note">Report a stale price or suggest a model on <a href="https://github.com/shiweitools/shiweitools.github.io">github.com/shiweitools/shiweitools.github.io</a> or <a href="https://github.com/shiweitools/shiweitools.github.io/issues/new">open an issue</a>. Sponsorship is not enabled yet.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="inner">Pricing reference, verify on official provider page. © 2026 ShiweiTools.</div>
+  </footer>
+  <script src="/token-cost/app.js"></script>
+</body>
+</html>
