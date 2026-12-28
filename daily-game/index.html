@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridSum Daily — Free Daily Number Puzzle Game</title>
+  <meta name="description" content="Play GridSum Daily, a free daily number puzzle. Cross out cells so every row and column matches its target. Same puzzle worldwide each UTC day, plus unlimited practice.">
+  <link rel="canonical" href="https://shiweitools.github.io/daily-game/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GridSum Daily — Free Daily Number Puzzle Game">
+  <meta property="og:description" content="One shared number puzzle every UTC day. Cross out cells, match every row and column target, then share your emoji grid.">
+  <meta property="og:url" content="https://shiweitools.github.io/daily-game/">
+  <meta property="og:site_name" content="GridSum Daily">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GridSum Daily — Free Daily Number Puzzle Game">
+  <meta name="twitter:description" content="A 60–120 second daily logic puzzle. Same grid for everyone each UTC day. Practice mode included.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2430'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='Arial' fill='%23f6f3ec'%3E%23%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": "GridSum Daily",
+        "url": "https://shiweitools.github.io/daily-game/",
+        "description": "A free daily number puzzle. Cross out cells so the remaining numbers in every row and column add up to the targets. Everyone receives the same puzzle each UTC day.",
+        "genre": ["Puzzle", "Logic"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "playMode": "SinglePlayer",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "GridSum Daily",
+        "url": "https://shiweitools.github.io/daily-game/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#board">Skip to puzzle</a>
+  <!-- Ad slot: top banner (non-intrusive). Insert AdSense/H5 unit here later. -->
+  <div class="ad-slot" id="ad-top" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="app">
+      <div class="brand">
+        <h1>GridSum Daily</h1>
+        <p>One number puzzle. Same grid worldwide each UTC day.</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="helpBtn" type="button">How to play</button>
+        <button class="icon-btn" id="statsBtn" type="button">Stats</button>
+      </div>
+    </header>
+
+    <div class="modebar">
+      <div class="tabs" role="tablist" aria-label="Game mode">
+        <button type="button" role="tab" data-mode="daily" aria-selected="true">Daily</button>
+        <button type="button" role="tab" data-mode="practice" aria-selected="false">Practice Mode</button>
+      </div>
+      <div class="meta">
+        <span class="pill" id="dayLabel">Day 1</span>
+        <span class="pill" id="timer" aria-label="Elapsed time">0:00</span>
+      </div>
+    </div>
+
+    <main class="board-card">
+      <p class="status" id="status" role="status">Cross out numbers until every row and column matches its target.</p>
+      <div class="grid-wrap">
+        <div class="board" id="board" role="grid" aria-label="GridSum puzzle"></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="undoBtn" type="button">Undo</button>
+        <button class="btn" id="hintBtn" type="button">Hint (3)</button>
+        <button class="btn" id="giveUpBtn" type="button">Give up</button>
+        <button class="btn primary" id="shareBtn" type="button" hidden>Share result</button>
+        <button class="btn accent" id="newPracticeBtn" type="button" hidden>New practice puzzle</button>
+      </div>
+      <div class="legend">
+        <span><i class="swatch"></i>Kept in the sum</span>
+        <span><i class="swatch crossed"></i>Crossed out</span>
+      </div>
+      <p class="help-line">Tap or click a number to cross it out. Keyboard: arrows to move, Space or Enter to toggle, U to undo, H for a hint.</p>
+    </main>
+  </div>
+
+  <!-- Ad slot: bottom banner (non-intrusive). Insert AdSense/H5 unit here later. -->
+  <div class="ad-slot" id="ad-bottom" aria-hidden="true"></div>
+  <footer class="site">
+    <p>GridSum Daily runs entirely in your browser. Stats stay on this device.</p>
+  </footer>
+
+  <div class="overlay" id="rulesModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">How to play</h2>
+      <p>Cross out numbers so the numbers you keep add up to the target for that row and that column.</p>
+      <ol>
+        <li>Each row’s target is on the right. Each column’s target is underneath.</li>
+        <li>The small number under a target is the current sum of kept cells.</li>
+        <li>Tap a cell to cross it out or restore it. Green targets are matched. Red means you crossed out too much.</li>
+        <li>You win when every row and column matches. A daily puzzle is the same for everyone on that UTC date.</li>
+      </ol>
+      <div class="example" aria-hidden="true">
+        <span>4</span><span class="x">8</span><span>3</span><b>7</b>
+        <span class="x">2</span><span>5</span><span class="x">9</span><b>5</b>
+        <span>1</span><span class="x">6</span><span>6</span><b>7</b>
+        <b>5</b><b>5</b><b>9</b><b></b>
+      </div>
+      <p>Practice Mode gives unlimited fresh puzzles and does not affect your daily streak.</p>
+      <div class="modal-actions">
+        <button class="btn primary" type="button" data-close="rulesModal">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="statsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <h2 id="statsTitle">Daily statistics</h2>
+      <div class="stats-grid">
+        <div class="stat"><b id="statPlayed">0</b><span>Played</span></div>
+        <div class="stat"><b id="statWin">0%</b><span>Win %</span></div>
+        <div class="stat"><b id="statStreak">0</b><span>Current Streak</span></div>
+        <div class="stat"><b id="statMax">0</b><span>Max Streak</span></div>
+      </div>
+      <h3>Solve time</h3>
+      <div class="bars" id="distBars"></div>
+      <p id="practiceNote"></p>
+      <div class="modal-actions">
+        <button class="btn primary" type="button" data-close="statsModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="resultModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">Puzzle solved</h2>
+      <p>Share your emoji grid. Green cells were kept; black cells were crossed out.</p>
+      <div class="share-box" id="sharePreview"></div>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-close="resultModal">Close</button>
+        <button class="btn primary" id="copyBtn" type="button">Copy result</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
