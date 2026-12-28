@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redact PDF Offline Free &amp; Compress PDF to 500KB Offline</title>
+  <meta name="description" content="Redact PDF offline free and compress PDF to 500KB offline in your browser. True rasterized blackout removes hidden text. 100% local processing — your PDF never leaves your device.">
+  <link rel="canonical" href="https://shiweitools.github.io/pdf-tools/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Offline PDF Redactor &amp; Exact-Size Compressor">
+  <meta property="og:description" content="Black out PDF text for real, or compress a PDF to 200 KB, 500 KB, 1 MB, or 2 MB. Files stay on your device.">
+  <meta property="og:url" content="https://shiweitools.github.io/pdf-tools/">
+  <meta property="og:site_name" content="Local PDF Tools">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Redact PDF Offline Free &amp; Compress PDF to 500KB">
+  <meta name="twitter:description" content="100% browser-only PDF redaction and exact-size compression. No upload.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6e62'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='26' font-family='Arial' fill='white'%3EPDF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Offline PDF Redactor & Exact-Size Compressor",
+        "url": "https://shiweitools.github.io/pdf-tools/",
+        "description": "Redact PDF offline free with true rasterized blackout, and compress PDF to 500KB offline. Processing happens in the browser. The PDF never leaves the device.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "True rasterized PDF redaction",
+          "Compress PDF to an exact target size",
+          "100% local browser processing"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I redact a PDF offline for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. This tool redacts a PDF in your browser. Marked pages are flattened into images with black boxes burned in, so the covered text cannot be selected or copied back. The file is not uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compress a PDF to 500KB offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the PDF, choose the 500 KB preset or enter a custom target, and compress. The tool searches render resolution and JPEG quality locally and downloads a PDF that is at or under the target when that size is possible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my PDF get uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The PDF is read with the browser File API and processed locally. Only the PDF engine scripts are loaded from a public CDN."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is rasterized redaction safer than drawing a black rectangle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A black rectangle drawn on top of a PDF can leave the original text underneath. Rasterizing the page turns it into an image, and the black box replaces those pixels, so the hidden text is removed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="privacy" role="note">100% Local Processing — Your PDF never leaves your device. <span>No file upload.</span></div>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Offline PDF Redactor &amp; Exact-Size Compressor</h1>
+      <p>Black out sensitive text so it is really gone, or shrink a PDF to a visa, job, or school upload limit such as 500 KB. Everything runs in your browser.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="PDF tool">
+      <button type="button" role="tab" data-mode="redact" aria-selected="true">Redact PDF</button>
+      <button type="button" role="tab" data-mode="compress" aria-selected="false">Compress to size</button>
+    </div>
+
+    <section class="panel">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a PDF here or click to choose a file">
+        <strong>Drop a PDF here, or click to choose</strong>
+        <p>The file is opened locally with the browser File API.</p>
+      </div>
+      <input class="hidden" id="fileInput" type="file" accept="application/pdf,.pdf">
+      <p class="hint" id="fileMeta">No PDF loaded yet.</p>
+
+      <div id="workspace" class="hidden">
+        <div class="row toolbar">
+          <div class="row">
+            <button class="btn" id="prevPage" type="button">Previous page</button>
+            <span id="pageLabel">Page 1 of 1</span>
+            <button class="btn" id="nextPage" type="button">Next page</button>
+          </div>
+          <div class="row" id="redactControls">
+            <span id="markCount">0 redaction boxes</span>
+            <button class="btn" id="undoBtn" type="button" disabled>Undo</button>
+            <button class="btn" id="clearBtn" type="button" disabled>Clear</button>
+            <button class="btn primary" id="exportRedactBtn" type="button" disabled>Export redacted PDF</button>
+          </div>
+        </div>
+
+        <div id="compressControls" class="hidden">
+          <div class="presets" role="group" aria-label="Target size presets">
+            <button class="btn" type="button" data-kb="200" aria-pressed="false">200 KB</button>
+            <button class="btn" type="button" data-kb="500" aria-pressed="true">500 KB</button>
+            <button class="btn" type="button" data-kb="1000" aria-pressed="false">1 MB</button>
+            <button class="btn" type="button" data-kb="2000" aria-pressed="false">2 MB</button>
+          </div>
+          <div class="field">
+            <label for="targetValue">Target size</label>
+            <input id="targetValue" type="number" min="1" step="1" value="500">
+            <select id="targetUnit" aria-label="Target size unit">
+              <option value="KB" selected>KB</option>
+              <option value="MB">MB</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="targetSlider">50 KB – 10 MB</label>
+            <input id="targetSlider" type="range" min="50" max="10000" step="10" value="500">
+          </div>
+          <button class="btn primary" id="compressBtn" type="button" disabled>Compress and download</button>
+          <p class="hint">Compression rebuilds pages as JPEG images so the result can meet strict upload limits. Text will no longer be selectable.</p>
+        </div>
+
+        <p class="hint" id="drawHint">Drag on the page to draw a black redaction box. Add as many boxes as you need, including on other pages.</p>
+        <div class="stage">
+          <div class="thumbs" id="thumbs" aria-label="Page thumbnails"></div>
+          <div class="viewer" id="viewer">
+            <div class="page-stack">
+              <canvas id="pageCanvas"></canvas>
+              <canvas id="drawLayer"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="compare hidden" id="compare">
+        <div class="metric"><b id="origSize">—</b><span>Original size</span></div>
+        <div class="metric"><b id="newSize">—</b><span>New size</span></div>
+        <div class="metric"><b id="savedPct">—</b><span>Saved</span></div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>FAQ</h2>
+      <details open>
+        <summary>Can I redact a PDF offline for free?</summary>
+        <p>Yes. Draw boxes over the sensitive areas, then export. Pages with boxes are rasterized and rebuilt, so covered text is removed instead of merely hidden.</p>
+      </details>
+      <details>
+        <summary>How do I compress a PDF to 500KB offline?</summary>
+        <p>Load the PDF, switch to Compress to size, pick 500 KB or type another limit, then download. The search adjusts resolution and JPEG quality to get close to the target without going over it.</p>
+      </details>
+      <details>
+        <summary>Does my PDF get uploaded?</summary>
+        <p>No. Your PDF never leaves your device. The page only downloads the open-source PDF libraries needed to read and rebuild the file.</p>
+      </details>
+      <details>
+        <summary>Why is rasterized redaction safer?</summary>
+        <p>A black shape placed on top of existing PDF text can often be removed. Flattening the page to an image burns the blackout into the pixels.</p>
+      </details>
+    </section>
+  </div>
+  <footer>
+    <p>Local PDF Tools · browser-only redaction and compression · no account required</p>
+  </footer>
+  <noscript>JavaScript is required to redact or compress a PDF locally.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
