@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Freelancer &amp; Small-Seller Income &amp; Tax Tracker | ShiweiTools</title>
+  <meta name="description" content="Free 2027 income, expense, and estimated-tax calculator for US freelancers and small sellers, with downloadable Excel and CSV bookkeeping templates.">
+  <link rel="canonical" href="https://shiweitools.github.io/tax-tracker/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShiweiTools">
+  <meta property="og:title" content="2027 Freelancer &amp; Small-Seller Income &amp; Tax Tracker">
+  <meta property="og:description" content="Estimate quarterly tax set-asides and download a free 2027 Excel workbook and CSV templates.">
+  <meta property="og:url" content="https://shiweitools.github.io/tax-tracker/">
+  <meta property="og:image" content="https://shiweitools.github.io/assets/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 Freelancer &amp; Small-Seller Income &amp; Tax Tracker">
+  <meta name="twitter:description" content="Free browser calculator and downloadable 2027 freelancer tax workbook.">
+  <meta name="twitter:image" content="https://shiweitools.github.io/assets/og.svg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 Freelancer & Small-Seller Income & Tax Tracker",
+    "url": "https://shiweitools.github.io/tax-tracker/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Browser calculator and free Excel/CSV templates for 2027 US freelancer income, expenses, and estimated quarterly tax set-asides."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="/">Shiwei<span>Tools</span></a>
+      <nav class="nav" aria-label="Tools">
+        <a href="/">All tools</a>
+        <a href="/token-cost/">Token cost</a>
+        <a href="/tax-tracker/" aria-current="page">Tax tracker</a>
+        <a href="/llm-api-directory/">LLM directory</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="kicker">Free Lite workbook · Tax year 2027</div>
+      <h1>2027 Freelancer &amp; Small-Seller Income &amp; Tax Tracker</h1>
+      <p class="lead">A practical tracker for US freelancers, solopreneurs, and Etsy / Shopify / Upwork sellers. Log income and expenses, then estimate self-employment tax, federal tax, and Q1–Q4 set-aside targets. Nothing is uploaded.</p>
+      <div class="row-actions">
+        <a class="btn" href="/tax-tracker/downloads/2027-Freelancer-Tax-Tracker-Free.xlsx" download>Download Free 2027 Lite Template (.xlsx)</a>
+        <a class="btn secondary" href="/tax-tracker/downloads/2027-income-log-template.csv" download>Income log CSV</a>
+        <a class="btn secondary" href="/tax-tracker/downloads/2027-expense-log-template.csv" download>Expense log CSV</a>
+      </div>
+      <p class="fine">No email required. Example rows are included so the formulas show numbers immediately. Estimation only — not tax, legal, or accounting advice.</p>
+    </section>
+
+    <section class="panel" id="preview">
+      <h2>Live calculator</h2>
+      <p class="note">The sample rows match the free workbook. Edit them and the quarterly targets update. The same simplified formulas are used in the Excel file.</p>
+      <div class="controls">
+        <label>Effective federal tax rate (%)
+          <input id="rate" type="number" min="0" max="100" step="0.1" value="12">
+        </label>
+        <div class="row-actions" style="align-items:end">
+          <button type="button" class="ghost" id="resetSample">Reset sample rows</button>
+          <button type="button" class="secondary" id="exportCsv">Download current rows as CSV</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px">Income log</h3>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead><tr><th>Date</th><th>Platform</th><th>Description</th><th>Gross income</th><th>Platform fees</th><th>Net received</th><th></th></tr></thead>
+          <tbody id="incomeBody"></tbody>
+        </table>
+      </div>
+      <div class="row-actions"><button type="button" class="ghost" id="addIncome">Add income row</button></div>
+
+      <h3 style="margin-top:16px">Expense log</h3>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="expenseBody"></tbody>
+        </table>
+      </div>
+      <div class="row-actions"><button type="button" class="ghost" id="addExpense">Add expense row</button></div>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat"><div class="lbl">Total gross income</div><div class="val" id="gross">$10,720.00</div></div>
+      <div class="stat"><div class="lbl">Platform fees</div><div class="val" id="fees">$625.50</div></div>
+      <div class="stat"><div class="lbl">Deductible expenses</div><div class="val" id="exp">$857.50</div></div>
+      <div class="stat"><div class="lbl">Net profit</div><div class="val" id="net">$9,237.00</div></div>
+      <div class="stat"><div class="lbl">SE tax base (92.35% of net)</div><div class="val" id="seBase">$8,530.37</div></div>
+      <div class="stat"><div class="lbl">Estimated SE tax (15.3%)</div><div class="val" id="seTax">$1,305.15</div></div>
+      <div class="stat"><div class="lbl">Estimated federal income tax</div><div class="val" id="federal">$1,108.44</div></div>
+      <div class="stat"><div class="lbl">Total estimated tax</div><div class="val" id="totalTax">$2,413.59</div></div>
+    </section>
+
+    <section class="section">
+      <h2>Quarterly estimated tax targets</h2>
+      <p class="note">Equal split of total estimated tax. If income is uneven, actual vouchers can differ.</p>
+      <div class="stats">
+        <div class="stat"><div class="lbl">Q1 · Apr 15, 2027</div><div class="val" id="q1">$603.40</div></div>
+        <div class="stat"><div class="lbl">Q2 · Jun 15, 2027</div><div class="val" id="q2">$603.40</div></div>
+        <div class="stat"><div class="lbl">Q3 · Sep 15, 2027</div><div class="val" id="q3">$603.40</div></div>
+        <div class="stat"><div class="lbl">Q4 · Jan 15, 2028</div><div class="val" id="q4">$603.40</div></div>
+      </div>
+    </section>
+
+    <section class="section grid two">
+      <article class="panel">
+        <h2>How the estimate works</h2>
+        <p>Net profit = gross income − platform fees − deductible expenses.</p>
+        <p>Estimated self-employment tax = 15.3% × 92.35% of net profit, or zero if net profit is zero or negative. This is a planning shortcut, not a Schedule SE.</p>
+        <p>Estimated federal income tax = net profit × the effective rate you enter (default 12%).</p>
+        <p>Total estimated tax = self-employment tax + federal income tax estimate. Quarterly targets divide that total by four.</p>
+        <p class="fine">State income tax, additional Medicare tax, QBI, credits, and filing status are not modeled.</p>
+      </article>
+      <article class="panel">
+        <h2>Inside the free Excel file</h2>
+        <p><strong>Start Here &amp; Disclaimer.</strong> Three-step setup and the disclaimer.</p>
+        <p><strong>Annual Dashboard.</strong> SUM, SUMIF, and MAX formulas for income, fees, expenses, SE tax, and quarterly targets.</p>
+        <p><strong>Income Log.</strong> Six example payouts plus blank rows with Net Received formulas.</p>
+        <p><strong>Expense Log.</strong> Schedule C-style categories, dropdowns, and category totals.</p>
+      </article>
+    </section>
+
+    <section class="section panel">
+      <h2>Pro Pack — early interest</h2>
+      <p class="note">The free Lite file is enough to start 2027 books. A possible Pro Pack has been described as adding multi-currency, a 1099-NEC tracker, mileage, a home-office calculator, and a Google Sheets + Excel bundle. It is not for sale on this page, and nothing is charged here. Register interest or send feedback on GitHub.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Free Lite</th><th>Pro Pack idea</th></tr></thead>
+          <tbody>
+            <tr><td>Income + expense logs</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Quarterly tax dashboard</td><td>Included</td><td>Included</td></tr>
+            <tr><td>USD tracking</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Multi-currency</td><td>—</td><td>Planned</td></tr>
+            <tr><td>1099-NEC tracker</td><td>—</td><td>Planned</td></tr>
+            <tr><td>Mileage calculator</td><td>—</td><td>Planned</td></tr>
+            <tr><td>Home-office deduction calculator</td><td>—</td><td>Planned</td></tr>
+            <tr><td>Google Sheets + Excel bundle</td><td>Excel only</td><td>Planned</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row-actions">
+        <a class="btn" href="https://github.com/shiweitools/shiweitools.github.io/issues/new?title=Pro%20Pack%20early%20interest&amp;body=I%20want%20to%20hear%20when%20a%20Pro%20Pack%20is%20available.">Register Pro interest on GitHub</a>
+        <a class="btn secondary" href="https://github.com/shiweitools/shiweitools.github.io/issues/new?title=Tax%20tracker%20feedback">Send feedback</a>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>FAQ</h2>
+      <p><strong>Does this file my taxes?</strong> No. It organizes income and expenses and estimates quarterly set-asides.</p>
+      <p><strong>Why is the federal tax a single rate?</strong> Lite uses an editable effective rate, default 12%, so you can match your own planning assumption without a full bracket engine.</p>
+      <p><strong>Do I need to enter an email to download?</strong> No. The free Lite workbook and CSV templates download directly.</p>
+      <p class="fine"><strong>Disclaimer:</strong> The 2027 Freelancer Tax Tracker template and the on-page calculator are for informational and estimation purposes only. They do not constitute tax, legal, accounting, or financial advice. Consult a qualified professional before paying estimated taxes or filing a return.</p>
+    </section>
+
+    <aside class="ad-slot" data-ad-slot="tax-tracker" aria-hidden="true"></aside>
+    <section class="footer-box">
+      <h2>Open source, feedback, and support</h2>
+      <p class="note">Project page: <a href="https://github.com/shiweitools/shiweitools.github.io">github.com/shiweitools/shiweitools.github.io</a>. Sponsorship is not enabled yet.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="inner">© 2027 Tax Tracker · Free Lite workbook for US freelancers and small sellers · ShiweiTools</div>
+  </footer>
+  <script src="/tax-tracker/app.js"></script>
+</body>
+</html>
